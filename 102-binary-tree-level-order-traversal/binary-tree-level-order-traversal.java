@@ -13,30 +13,29 @@
  *     }
  * }
  */
-
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
-                List<List<Integer>> result = new ArrayList<>();
-        if (root == null) {
-            return result;
+        List<List<Integer>> res = new ArrayList<>();
+        if(root==null){
+            return res;
         }
         Queue<TreeNode> q = new LinkedList<>();
-        q.add(root);
-        while (!q.isEmpty()) {
+        q.offer(root);
+        while(!q.isEmpty()){
             int size = q.size();
-            List<Integer> al = new ArrayList<>();
-            for (int i = 0; i < size; i++) {
-                TreeNode curr = q.poll();
-                al.add(curr.val);
-                if (curr.left != null) {
-                    q.add(curr.left);
+            List<Integer> level = new ArrayList<>();
+            for(int i=0;i<size;i++){
+                TreeNode node = q.poll();
+                level.add(node.val);
+                if(node.left!=null){
+                    q.offer(node.left);
                 }
-                if (curr.right != null) {
-                    q.add(curr.right);
+                if(node.right!=null){
+                    q.offer(node.right);
                 }
             }
-            result.add(al);
+            res.add(level);
         }
-        return result;
+        return res;
     }
 }
